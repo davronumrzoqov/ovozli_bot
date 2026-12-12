@@ -1,4 +1,4 @@
-aiogram
-python-dotenv
-edge-tts
-deep-translator
+aiogram>=3.13,<4
+python-dotenv>=1.0,<2
+edge-tts>=7.0,<8
+deep-translator>=1.11.4,<2
