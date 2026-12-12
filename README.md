@@ -1,24 +1,25 @@
 # Ovozli Telegram bot
 
-Telegram bot that translates text when needed and turns it into speech with
-Edge TTS. The bot uses Python 3.10 or later and has no database.
+Matnni kerak bo‘lsa tarjima qilib, Edge TTS yordamida ovozga aylantiradigan
+Telegram bot. Python 3.10 yoki yangiroq versiya kerak; loyiha ma’lumotlar
+bazasidan foydalanmaydi.
 
-## Requirements
+## Kerakli vositalar
 
 - Python 3.10+
-- A Telegram bot token from [@BotFather](https://t.me/BotFather)
-- Internet access for Telegram, translation, and Edge TTS services
+- [@BotFather](https://t.me/BotFather) orqali olingan Telegram bot tokeni
+- Telegram, tarjima va Edge TTS xizmatlariga internet ulanishi
 
-## Install and run
+## O‘rnatish va ishga tushirish
 
-Clone the repository and enter its directory:
+Repositoryni klonlab, loyiha katalogiga o‘ting:
 
 ```bash
 git clone https://github.com/davronumrzoqov/ovozli_bot.git
 cd ovozli_bot
 ```
 
-Create and activate a virtual environment, then install the dependencies:
+Virtual muhit yarating va yoqing, so‘ng bog‘liqliklarni o‘rnating:
 
 ```bash
 python3 -m venv .venv
@@ -27,7 +28,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell, use these activation commands instead:
+Windows PowerShell uchun virtual muhitni quyidagicha yoqing:
 
 ```powershell
 py -m venv .venv
@@ -36,36 +37,38 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Create the local environment file and set `BOT_TOKEN` to your own Telegram
-token:
+Mahalliy muhit faylini yarating va `.env` ichidagi `BOT_TOKEN` qiymatini o‘z
+Telegram tokeningizga almashtiring:
 
 ```bash
 cp .env.example .env
 ```
 
-On Windows PowerShell:
+Windows PowerShell uchun:
 
 ```powershell
 Copy-Item .env.example .env
 notepad .env
 ```
 
-Start the bot:
+Botni ishga tushiring:
 
 ```bash
 python main.py
 ```
 
-Keep the process running while using the bot. Send `/start` in Telegram, choose
-a voice, and then send text. Press `Ctrl+C` in the terminal to stop it.
+Botdan foydalanayotganda terminaldagi jarayon ishlayotgan bo‘lishi kerak.
+Telegramda `/start` yuboring, ovoz tanlang va matn yuboring. To‘xtatish uchun
+terminalda `Ctrl+C` bosing.
 
 ## GitHub Actions
 
-The workflow runs dependency installation and a Python syntax check. It does
-not run a long-polling bot process on a temporary GitHub Actions runner.
+Workflow bog‘liqliklarni o‘rnatib, Python sintaksisini tekshiradi. Vaqtinchalik
+GitHub Actions runnerida uzoq ishlaydigan polling botini ishga tushirmaydi.
 
-## Token safety
+## Token xavfsizligi
 
-Never commit `.env` or paste a bot token into source code or workflow files. A
-token that has already been published should be revoked and replaced through
-@BotFather; removing it from the latest file does not erase it from Git history.
+`.env` faylini yoki bot tokenini hech qachon source kodga/workflow fayliga
+commit qilmang. Avval ommaga chiqib ketgan tokenni @BotFather orqali bekor
+qilib, yangisini oling; joriy fayldan olib tashlash Git tarixidagi nusxalarni
+yo‘q qilmaydi.
